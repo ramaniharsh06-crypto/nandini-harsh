@@ -136,7 +136,7 @@ dl{margin-top:34px;display:grid;gap:20px}dt{font:400 32px/1.15 var(--script);col
 .hint{font-size:20px;font-style:italic;min-height:1.5em}:lang(gu) .hint{font-style:normal}
 .bar{width:120px;height:2px;margin:12px auto 0;background:#ffe3b340;opacity:0;transition:opacity .4s}.bar i{display:block;height:100%;background:#ffe3b3;transform:scaleX(0);transform-origin:0 0}
 .listening .bar{opacity:1}
-.skip{position:absolute;left:50%;top:100%;translate:-50% 8px;white-space:nowrap;padding:8px 16px;border:0;background:#1a0206;color:#ffe3b3;font:inherit;opacity:0;pointer-events:none}.skip:focus-visible{opacity:1}
+.skip{position:absolute;left:50%;bottom:100%;translate:-50% -10px;white-space:nowrap;padding:8px 16px;border:0;background:#1a0206;color:#ffe3b3;font:inherit;opacity:0;pointer-events:none}.skip:focus-visible{opacity:1}
 .gl{top:auto;bottom:calc(2vh + env(safe-area-inset-bottom));left:50%;right:auto;translate:-50% 0;padding:8px 14px;font-size:17px;text-underline-offset:4px}
 .blown .gt,.blown .gb,.blown .gl{opacity:0;pointer-events:none}
 
