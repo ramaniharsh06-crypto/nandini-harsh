@@ -18,8 +18,8 @@ section{padding:96px 26px;position:relative}
 
 /* stage */
 .hero{height:var(--vh);min-height:560px;position:relative;overflow:hidden;background:#060102}
-.stage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 100%}
-.curtain{position:absolute;left:0;top:0;width:100%;height:88.8%}
+.stage{position:absolute;left:0;top:7.5%;width:100%;height:100%;object-fit:cover;object-position:46% 100%;-webkit-mask-image:linear-gradient(#0000,#000 16%);mask-image:linear-gradient(#0000,#000 16%)}
+.curtain{position:absolute;left:0;top:0;width:100%;height:97%}
 .names{position:absolute;inset:max(3.6vh,20px) 0 auto;text-align:center;padding:0 40px;text-shadow:0 0 18px #000,0 1px 3px #000c}
 .names p{font-size:18px;line-height:1.35;font-style:italic}
 :lang(gu) .names p{font-style:normal;font-size:17.5px}
@@ -140,7 +140,7 @@ dl{margin-top:34px;display:grid;gap:20px}dt{font:400 32px/1.15 var(--script);col
 .gl{top:auto;bottom:calc(2vh + env(safe-area-inset-bottom));left:50%;right:auto;translate:-50% 0;padding:8px 14px;font-size:17px;text-underline-offset:4px}
 .blown .gt,.blown .gb,.blown .gl{opacity:0;pointer-events:none}
 
-@media(max-height:830px){h1{font-size:64px!important}}
+@media(max-height:830px){h1{font-size:58px!important}}
 @media(max-height:760px){.names .gn{display:none}.gan{width:42px}h1{font-size:54px!important}}
-@media(max-height:690px){.letter{font-size:16px;padding-bottom:88px}.letter h2{font-size:29px}}
+@media(max-height:690px){h1{font-size:48px!important}.letter{font-size:16px;padding-bottom:88px}.letter h2{font-size:29px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.env{height:auto}.pin{position:relative;height:auto;padding-top:520px}}
