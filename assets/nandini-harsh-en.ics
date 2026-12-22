@@ -1,0 +1,77 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nandini and Harsh//Wedding//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nh-2027-en-0@invite
+DTSTAMP:20261222T000000Z
+DTSTART:20270215T023000Z
+SUMMARY:Mandap Muhurat · Nandini & Harsh
+LOCATION:Vishal Lords Inn\, Gir Forest\, near Madhuvanti Dam\, Mendarda
+ –Malanka Gir Road\, District Junagadh\, Gujarat 362260
+URL:https://maps.app.goo.gl/5BbpzBhXKodURW269?g_st=ic
+END:VEVENT
+BEGIN:VEVENT
+UID:nh-2027-en-1@invite
+DTSTAMP:20261222T000000Z
+DTSTART:20270215T043000Z
+SUMMARY:Pithi · Nandini & Harsh
+LOCATION:Vishal Lords Inn\, Gir Forest\, near Madhuvanti Dam\, Mendarda
+ –Malanka Gir Road\, District Junagadh\, Gujarat 362260
+URL:https://maps.app.goo.gl/5BbpzBhXKodURW269?g_st=ic
+END:VEVENT
+BEGIN:VEVENT
+UID:nh-2027-en-2@invite
+DTSTAMP:20261222T000000Z
+DTSTART:20270215T063000Z
+SUMMARY:Lunch · Nandini & Harsh
+LOCATION:Vishal Lords Inn\, Gir Forest\, near Madhuvanti Dam\, Mendarda
+ –Malanka Gir Road\, District Junagadh\, Gujarat 362260
+URL:https://maps.app.goo.gl/5BbpzBhXKodURW269?g_st=ic
+END:VEVENT
+BEGIN:VEVENT
+UID:nh-2027-en-3@invite
+DTSTAMP:20261222T000000Z
+DTSTART:20270215T083000Z
+SUMMARY:Carnival · Nandini & Harsh
+LOCATION:Vishal Lords Inn\, Gir Forest\, near Madhuvanti Dam\, Mendarda
+ –Malanka Gir Road\, District Junagadh\, Gujarat 362260
+URL:https://maps.app.goo.gl/5BbpzBhXKodURW269?g_st=ic
+END:VEVENT
+BEGIN:VEVENT
+UID:nh-2027-en-4@invite
+DTSTAMP:20261222T000000Z
+DTSTART:20270215T133000Z
+SUMMARY:Dinner · Nandini & Harsh
+LOCATION:Vishal Lords Inn\, Gir Forest\, near Madhuvanti Dam\, Mendarda
+ –Malanka Gir Road\, District Junagadh\, Gujarat 362260
+URL:https://maps.app.goo.gl/5BbpzBhXKodURW269?g_st=ic
+END:VEVENT
+BEGIN:VEVENT
+UID:nh-2027-en-5@invite
+DTSTAMP:20261222T000000Z
+DTSTART:20270215T150000Z
+SUMMARY:Sangeet Sandhya · Nandini & Harsh
+LOCATION:Vishal Lords Inn\, Gir Forest\, near Madhuvanti Dam\, Mendarda
+ –Malanka Gir Road\, District Junagadh\, Gujarat 362260
+URL:https://maps.app.goo.gl/5BbpzBhXKodURW269?g_st=ic
+END:VEVENT
+BEGIN:VEVENT
+UID:nh-2027-en-6@invite
+DTSTAMP:20261222T000000Z
+DTSTART:20270216T110000Z
+SUMMARY:Jaan Prasthan · Nandini & Harsh
+LOCATION:Vishal Lords Inn\, Gir Forest\, near Madhuvanti Dam\, Mendarda
+ –Malanka Gir Road\, District Junagadh\, Gujarat 362260
+URL:https://maps.app.goo.gl/5BbpzBhXKodURW269?g_st=ic
+END:VEVENT
+BEGIN:VEVENT
+UID:nh-2027-en-7@invite
+DTSTAMP:20261222T000000Z
+DTSTART:20270216T140000Z
+SUMMARY:Hastmelap & Pheras · Nandini & Harsh
+LOCATION:Vishal Lords Inn\, Gir Forest\, near Madhuvanti Dam\, Mendarda
+ –Malanka Gir Road\, District Junagadh\, Gujarat 362260
+URL:https://maps.app.goo.gl/5BbpzBhXKodURW269?g_st=ic
+END:VEVENT
+END:VCALENDAR
