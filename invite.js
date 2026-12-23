@@ -6,7 +6,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), rnd = (a, b) => 
 root.classList.add('js');
 history.scrollRestoration = 'manual'; scrollTo(0, 0);
 
-/* ---------- curtain: a cloth mesh whose top leads and hem follows ---------- */
+/* ---------- curtain: two cloths whose tops lead; each gathers a little and slides off behind the stage lip ---------- */
 const curtain = (() => {
   const cv = $('.curtain'), gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true }); let open = 0, wind = 0, ready = false, crop = 1;
   if (!gl) { cv.style.cssText = 'background:url(assets/curtain.jpg) 50%/cover;transition:transform 2.8s,opacity 2.8s'; return { set wind(v) {}, open() { cv.style.transform = 'translateY(-100%)'; } }; }
@@ -14,14 +14,14 @@ const curtain = (() => {
   const pr = gl.createProgram();
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, `#version 300 es
   in vec3 a; uniform float o,t,wd,crop; out vec2 uv; out float li; const float P=6.28318;
-  void main(){ float u=a.x,v=a.y,s=a.z, lag=.32*v*v+.05*sin(v*3.+u*2.);
-    float p=smoothstep(0.,1.,clamp(o*1.34-lag,0.,1.)); float w=mix(1.,.15,p);
-    float x=s*(1.-(1.-u)*w), e=4.*u*(1.-u);
-    x+=s*sin(u*P*8.+v*1.2)*.014*p*e;
+  void main(){ float u=a.x,v=a.y,s=a.z, lag=.17*v*v+.02*sin(v*3.+u*2.);
+    float p=smoothstep(0.,1.,clamp(o*1.2-lag,0.,1.)); float w=mix(1.,.6,p);
+    float x=s*(1.-(1.-u)*w+p*.565), e=4.*u*(1.-u);
+    x+=s*sin(u*P*6.+v*1.2)*.012*p*e;
     x+=(1.-u)*(1.-p*.6)*(sin(v*3.4-t*1.3)*.006+sin(v*5.-t*6.)*.022*wd)*v;
-    float y=1.-2.*v; y+=wd*.012*sin(u*P*3.+t*5.)*v*v;
-    gl_Position=vec4(x,y,0.,1.); uv=vec2(.5+s*u*.5*crop,v);
-    li=mix(1.,.62+.42*sin(u*P*8.+v*1.2),p)+wd*.12*sin(u*P*4.-t*5.+v*4.); }`));
+    float y=1.-2.*v*(.94-.022*x*x); y+=wd*.012*sin(u*P*3.+t*5.)*v*v;
+    gl_Position=vec4(x,y,0.,1.); uv=vec2(.5+s*u*.5*crop,v*.955);
+    li=mix(1.,.86+.24*sin(u*P*6.+v*1.2),p)*(1.-.45*exp(-u*26.)*min(1.,o*8.))+wd*.12*sin(u*P*4.-t*5.+v*4.); }`));
   gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#version 300 es
   precision mediump float; in vec2 uv; in float li; uniform sampler2D tx; out vec4 c; void main(){ c=vec4(texture(tx,uv).rgb*max(li,.12),1.); }`));
   gl.linkProgram(pr); gl.useProgram(pr);
@@ -36,7 +36,7 @@ const curtain = (() => {
   const size = () => { const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight; cv.width = w * d; cv.height = h * d; gl.viewport(0, 0, cv.width, cv.height); if (img.width) crop = Math.min(1, (w / h) / (img.width / img.height)); };
   addEventListener('resize', size);
   let seen = true, t0 = 0; new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(cv);
-  const draw = n => { requestAnimationFrame(draw); if (!ready || !seen) return; if (t0) open = clamp((n - t0) / (calm ? 1 : 3600)); wind *= .95;
+  const draw = n => { requestAnimationFrame(draw); if (!ready || !seen) return; if (t0) open = clamp((n - t0) / (calm ? 1 : 4200)) ** 1.5; wind *= .95;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uo, open); gl.uniform1f(ut, n / 1000 % 600); gl.uniform1f(uw, calm ? 0 : wind); gl.uniform1f(uc, crop); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0); };
   requestAnimationFrame(draw);
   return { set wind(v) { wind = Math.max(wind, v); }, open() { t0 = performance.now(); } };
@@ -56,9 +56,9 @@ function layout() {
   const w = sheet.width, h = sheet.height, im = sx.createImageData(w, h), a = im.data, g2 = Math.max(1, Math.round(D * .8)), gw = Math.ceil(w / g2), row = new Float32Array(gw * 3);
   for (let y = 0, i = 0; y < h; y++) {
     if (y % g2 === 0) for (let x = 0; x < gw; x++) { const q = Math.random(), k = q * q * q, o = x * 3; row[o] = 66 + 189 * k; row[o + 1] = 4 + 34 * k * k; row[o + 2] = 14 + 44 * k * k; if (q > .982) { row[o] = 290; row[o + 1] = 120 + 130 * Math.random(); row[o + 2] = 110 + 100 * Math.random(); } }
-    for (let x = 0; x < w; x++, i += 4) { const gx = x / w - .64, gy = y / h - .46, l = .42 + .82 * Math.exp(-(gx * gx * 2.6 + gy * gy * 4.4)), o = (x / g2 | 0) * 3; a[i] = row[o] * l; a[i + 1] = row[o + 1] * l; a[i + 2] = row[o + 2] * l; a[i + 3] = 255; } }
+    for (let x = 0; x < w; x++, i += 4) { const gx = x / w - .82, gy = y / h - .56, l = .3 + .74 * Math.exp(-(gx * gx * 2.6 + gy * gy * 4.4)), o = (x / g2 | 0) * 3; a[i] = row[o] * l; a[i + 1] = row[o + 1] * l; a[i + 2] = row[o + 2] * l; a[i + 3] = 255; } }
   sx.putImageData(im, 0, 0); sx.setTransform(D, 0, 0, D, 0, 0); dx.setTransform(D, 0, 0, D, 0, 0);
-  for (let i = 0; i < W * H / 170; i++) { sx.globalAlpha = rnd(.35, 1); sx.fillStyle = COL[Math.random() * 6 | 0]; const s = rnd(.9, 2.5); sx.fillRect(rnd(0, W), rnd(0, H), s, s); } sx.globalAlpha = 1;
+  for (let i = 0; i < W * H / 95; i++) { sx.globalAlpha = rnd(.35, 1); sx.fillStyle = Math.random() < .5 ? '#ffe2bd' : COL[Math.random() * 6 | 0]; const s = rnd(.9, 2.5); sx.fillRect(rnd(0, W), rnd(0, H), s, s); } sx.globalAlpha = 1;
   cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL); cov = new Float32Array(cols * rows).fill(1); noise = cov.map(() => Math.random());
   twinkles = Array.from({ length: 150 }, () => ({ x: rnd(0, W), y: rnd(0, H), s: rnd(1, 2.6), p: rnd(0, 6.283), f: rnd(1.2, 3.6) }));
 }
@@ -124,6 +124,7 @@ function begin() {
 }
 function finish() {
   if (finishing) return; finishing = true; mic.stop(); gate.classList.add('blown'); gate.style.pointerEvents = 'none';
+  for (let i = 0; i < 320; i++) { grain(rnd(0, W), rnd(0, H), rnd(-14, 14), rnd(-40, 0)); life[head] = rnd(2.4, 6); } // sparkle left hanging over the curtain
   setTimeout(() => { done = true; curtain.open(); body.classList.add('open'); stage.play().catch(() => {}); play(true); }, calm ? 0 : 1100);
   setTimeout(() => { body.classList.remove('shut'); musicBtn.hidden = false; }, calm ? 0 : 3600);
   if (calm) { gone = true; gate.remove(); }
@@ -140,7 +141,7 @@ function play(on) { musicBtn.setAttribute('aria-pressed', on); musicBtn.setAttri
 musicBtn.addEventListener('click', () => play(song.paused));
 let wasOn = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { wasOn = !song.paused; song.pause(); } else if (wasOn) song.play().catch(() => play(false)); });
 
-$$('.names .r,.names .w').forEach((e, i) => e.style.setProperty('--d', [.4, .7, 1.1, 1.5, 2.3, 2.7, 3.7, 4, 4.3][i] + 's'));
+$$('.names .r,.names .w').forEach((e, i) => e.style.setProperty('--d', [.2, .4, .5, 1, 1.7, 2.1, 3.2, 3.6, 3.9][i] + 's'));
 layout(); requestAnimationFrame(frame);
 let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw && !finishing) { rw = innerWidth; layout(); front = 0; } });
 document.fonts?.load('50px Allura');
@@ -149,11 +150,28 @@ document.fonts?.load('50px Allura');
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -9% 0px' });
 $$('.v').forEach(e => { const i = [...e.parentNode.children].indexOf(e); if (e.parentNode.matches('.fab,.two')) e.style.setProperty('--d', i * .1 + 's'); io.observe(e); });
 
+// gold dust that keeps drifting round the couple while the stage is in view
+if (!calm) { const cv = $('.sparks'), g = cv.getContext('2d'), P = Array.from({ length: 90 }, () => ({ x: .5 + rnd(-.46, .46), y: rnd(.34, .97), s: rnd(.6, 1.7), v: rnd(.004, .016), p: rnd(0, 6.283), f: rnd(.7, 2.4) })); let on = true;
+  new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(cv);
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; g.setTransform(d, 0, 0, d, 0, 0); }; size(); addEventListener('resize', size);
+  const go = n => { requestAnimationFrame(go); if (!on || !body.classList.contains('open')) return; const w = cv.clientWidth, h = cv.clientHeight, t = n / 1000; g.clearRect(0, 0, w, h); g.fillStyle = '#ffd9a0';
+    for (const q of P) { const y = .34 + ((q.y - .34 - t * q.v) % .63 + .63) % .63; g.globalAlpha = (.15 + .85 * Math.pow(Math.abs(Math.sin(t * q.f + q.p)), 3)) * clamp((y - .34) * 8); g.beginPath(); g.arc((q.x + Math.sin(t * .35 + q.p) * .012) * w, y * h, q.s, 0, 6.283); g.fill(); } }; requestAnimationFrame(go); }
+
 const env = $('.env'), letter = $('.letter'), pill = $('.pill'), hero = $('.hero'), rsvp = $('.rsvp');
 function scrolled() { const vh = innerHeight, r = env.getBoundingClientRect();
   if (!calm) letter.style.setProperty('--p', clamp((vh * .45 - r.top) / (r.height - vh * .75)).toFixed(4));
   pill.classList.toggle('on', hero.getBoundingClientRect().bottom < vh * .2 && r.bottom < vh * .9 && rsvp.getBoundingClientRect().top > vh * .8); }
 addEventListener('scroll', () => requestAnimationFrame(scrolled), { passive: true }); addEventListener('resize', scrolled); scrolled();
+
+/* ---------- reply: the answers become a WhatsApp message ---------- */
+const form = $('.reply'), more = $('.more'), who = form.elements.who, bad = (id, on) => { $('#' + id).hidden = !on; return on; };
+form.addEventListener('change', () => { more.hidden = form.elements.come.value !== '0'; if (form.elements.come.value) bad('come-e', false); });
+who.addEventListener('input', () => { if (who.value.trim()) { bad('who-e', false); who.removeAttribute('aria-invalid'); } });
+form.addEventListener('submit', e => { e.preventDefault(); const f = form.elements, name = who.value.trim(), c = f.come.value, note = f.note.value.trim(), k = JSON.parse(form.dataset.keys);
+  const noName = bad('who-e', !name), noAnswer = bad('come-e', !c); if (noName) who.setAttribute('aria-invalid', 'true');
+  if (noName || noAnswer) { (noName ? who : f.come[0]).focus(); return; }
+  const lines = [JSON.parse(form.dataset.msgs)[c], '', `${k[0]}: ${name}`]; if (c === '0') lines.push(`${k[1]}: ${Math.max(1, parseInt(f.n.value, 10) || 1)}`, `${k[2]}: ${f.on.value}`); if (note) lines.push(`${k[3]}: ${note}`);
+  Object.assign(document.createElement('a'), { href: `https://wa.me/${form.dataset.to}?text=${encodeURIComponent(lines.join('\n'))}`, target: '_blank', rel: 'noopener' }).click(); });
 
 const book = $('.book'), pages = [0, 1, 2].map(i => $(`.pg[data-i="${i}"]`)); let at = 0, timer;
 const turn = () => { at = (at + 1) % 3; pages.forEach((p, i) => p.classList.toggle('up', i < at)); book.classList.toggle('marked', at === 2); };
